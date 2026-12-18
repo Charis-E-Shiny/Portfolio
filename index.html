@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Charis E Shiny is a developer and maker in Bengaluru, India, building thoughtful tools across AI, fintech, accessibility, and more.">
+    <meta property="og:title" content="Charis E Shiny — ideas in motion">
+    <meta property="og:description" content="A little corner of the internet for things I build, questions I chase, and what comes next.">
+    <meta property="og:type" content="website">
+    <title>Charis E Shiny — ideas in motion</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
+      <div class="intro-grain" aria-hidden="true"></div>
+      <div class="intro-scene" aria-hidden="true">
+        <div class="intro-orbit orbit-one"></div>
+        <div class="intro-orbit orbit-two"></div>
+        <div class="intro-orbit orbit-three"></div>
+        <span class="intro-spark spark-one">✳</span>
+        <span class="intro-spark spark-two">+</span>
+        <span class="intro-spark spark-three">✳</span>
+      </div>
+      <div class="intro-copy">
+        <p class="eyebrow">A small world by</p>
+        <p class="intro-name">Charis<br><span>E Shiny</span></p>
+        <p class="intro-caption">Ideas in motion. Made in Bengaluru.</p>
+      </div>
+      <div class="intro-footer">
+        <span class="mono">EST. WITH CURIOSITY · 2026</span>
+        <button class="intro-enter" type="button" data-enter>Come on in <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="intro-progress" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Charis E Shiny, home">
+        <span class="brand-mark">C<span>✳</span></span>
+        <span class="brand-name">CHARIS E SHINY<small>INDEPENDENTLY CURIOUS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#work">Selected work <span>06</span></a>
+        <a href="#arcade">Arcade <span>↗</span></a>
+        <a href="#picks">Picks <span>↗</span></a>
+        <a href="#about">A little about me <span>↗</span></a>
+      </nav>
+      <div class="header-actions">
+        <span class="live-status"><span class="live-dot"></span> AVAILABLE FOR WHAT'S NEXT</span>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☼</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-wrap" id="home">
+        <div class="hero-topline">
+          <p class="eyebrow"><span class="eyebrow-index">01</span> DEVELOPER · DESIGN-ADJACENT · ALWAYS LEARNING</p>
+          <div class="city-clock" aria-label="Local time in Bengaluru, India">
+            <svg class="clock-globe" viewBox="0 0 100 100" role="img" aria-label="Globe with India and Bengaluru marked">
+              <defs>
+                <clipPath id="globe-clip"><circle cx="50" cy="50" r="42"></circle></clipPath>
+              </defs>
+              <circle cx="50" cy="50" r="43" fill="var(--bg-soft)" stroke="var(--accent-dark)" stroke-width="1"></circle>
+              <g clip-path="url(#globe-clip)" fill="none" stroke="var(--accent-dark)" stroke-width=".7" opacity=".8">
+                <ellipse cx="50" cy="50" rx="18" ry="42"></ellipse>
+                <ellipse cx="50" cy="50" rx="34" ry="42"></ellipse>
+                <ellipse cx="50" cy="50" rx="42" ry="15"></ellipse>
+                <ellipse cx="50" cy="50" rx="42" ry="29"></ellipse>
+                <path d="M8 50h84M50 8v84"></path>
+              </g>
+              <g clip-path="url(#globe-clip)" fill="var(--ink-dim)" opacity=".72">
+                <path d="m17 27 7-7 11 1 4 5 10 2 4 6-5 5-9 1-4 8-7-2-2-7-7-2z"></path>
+                <path d="m55 23 9-5 9 2 4 5 8 1 6 8-3 5-7 1-3 6-6 2-1 6-5 5-3 9-4-3-1-8-4-5 2-6-4-4 3-7-5-4z"></path>
+                <path d="m66 42 7 2 2 5-3 4-2 8-4 5-3-8-3-5 3-5z"></path>
+                <path d="m79 63 8 1 5 5-3 4-8-1-4-4z"></path>
+              </g>
+              <path class="india-shape" d="m67 43 7 2 2 5-3 4-3 7-3-2-2-7-3-4z" fill="var(--accent)"></path>
+              <circle class="india-marker" cx="70" cy="53" r="2.5" fill="var(--bg)"></circle>
+              <circle class="india-pulse" cx="70" cy="53" r="5" fill="none" stroke="var(--accent)" stroke-width="1"></circle>
+            </svg>
+            <div class="clock-details">
+              <span class="clock-place"><span class="live-dot"></span> BENGALURU, INDIA</span>
+              <time class="clock-time" id="clock-time">--:--:--</time>
+              <span class="clock-date" id="clock-date">LOADING LOCAL TIME</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-greeting">HELLO, WORLD <span aria-hidden="true">↘</span></p>
+            <h1>I'm <span class="name-highlight">Charis<br class="desktop-break"> E Shiny</span><span class="hero-period">.</span></h1>
+            <p class="pronunciation"><span class="pronunciation-label">SAY IT</span> KAR-is · EE · SHY-nee</p>
+            <p class="hero-intro">I like making technology feel a little more human. I build curious things at the intersection of <span>AI, everyday finance, and accessibility</span> — and follow an idea wherever it leads.</p>
+            <div class="hero-links">
+              <a class="button button-lime" href="#work">See what I've made <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="#arcade">Or take the scenic route <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="portrait-card">
+              <div class="portrait-top">
+                <span class="mono">A HUMAN, NOT A MODEL</span>
+                <span class="portrait-serial">CES — 001</span>
+              </div>
+              <div class="portrait-frame">
+                <div class="portrait-halo" aria-hidden="true"></div>
+                <img class="portrait-image" src="assets/profile.png" alt="Charis E Shiny" width="160" height="160" fetchpriority="high">
+                <span class="portrait-spark" aria-hidden="true">✳</span>
+                <span class="portrait-caption">FROM BENGALURU<br>WITH CURIOSITY.</span>
+              </div>
+              <div class="portrait-bottom">
+                <span>THINK → THINK DIFFERENT → THINK YOU</span>
+                <span class="portrait-arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+            <p class="hero-aside"><span class="aside-star" aria-hidden="true">✳</span> Currently turning<br>“what if?” into “it works.”</p>
+          </div>
+        </div>
+        <div class="hero-marquee" aria-label="Areas of interest">
+          <div class="marquee-track" aria-hidden="true">
+            <span>AI THAT HELPS</span><i>✳</i><span>TOOLS THAT CLICK</span><i>✳</i><span>FINANCE FOR PEOPLE</span><i>✳</i><span>ACCESSIBLE BY DESIGN</span><i>✳</i>
+            <span>AI THAT HELPS</span><i>✳</i><span>TOOLS THAT CLICK</span><i>✳</i><span>FINANCE FOR PEOPLE</span><i>✳</i><span>ACCESSIBLE BY DESIGN</span><i>✳</i>
+          </div>
+        </div>
+      </section>
+
+      <section class="radio-section section-wrap" aria-labelledby="radio-title">
+        <div class="radio-label">
+          <span class="radio-light" aria-hidden="true"></span>
+          <span class="eyebrow">THE CURIOSITY FREQUENCY</span>
+          <span class="mono radio-on-air">CES RADIO · 003</span>
+        </div>
+        <div class="radio-content">
+          <div class="radio-intro">
+            <p class="radio-kicker">A tiny radio for big questions.</p>
+            <h2 id="radio-title">Three notes from<br>the near future<span class="hero-period">.</span></h2>
+            <p class="radio-description">Short, spoken dispatches on the ideas changing how we build, bank, and connect. Pick a track and tune in.</p>
+            <p class="radio-now" id="radio-status" aria-live="polite">READY WHEN YOU ARE · AUDIO IS OFF BY DEFAULT</p>
+          </div>
+          <div class="radio-player">
+            <div class="radio-player-top">
+              <div class="radio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <button class="radio-play" id="radio-play" type="button" aria-label="Play selected track"><span aria-hidden="true">▶</span></button>
+              <span class="mono radio-player-label" id="radio-player-label">SELECT A FREQUENCY</span>
+            </div>
+            <div class="radio-tracklist" role="group" aria-label="Choose a radio track">
+              <button class="radio-track is-selected" type="button" data-track="0" aria-pressed="true">
+                <span class="track-number">01</span><span class="track-copy"><strong>AI, with a human in the loop</strong><small>Agents, guardrails & good judgement</small></span><span class="track-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="radio-track" type="button" data-track="1" aria-pressed="false">
+                <span class="track-number">02</span><span class="track-copy"><strong>Money that can show its work</strong><small>Open finance & on-chain trust</small></span><span class="track-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="radio-track" type="button" data-track="2" aria-pressed="false">
+                <span class="track-number">03</span><span class="track-copy"><strong>Seeing language differently</strong><small>Sign recognition & useful limits</small></span><span class="track-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="radio-transcript" id="radio-transcript" aria-live="polite">Select a track to read its notes. Press play to hear them read aloud.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-section section-wrap" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-index">02</span> THE THINGS I MAKE</p>
+            <h2 id="work-title">A few things<br>out in the world<span class="hero-period">.</span></h2>
+          </div>
+          <p class="section-note">Different questions, different toolboxes.<br>All made with a reason to exist.</p>
+        </div>
+        <div class="work-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter projects by category">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Everything <span>06</span></button>
+            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+            <button class="filter-button" type="button" data-filter="fintech" aria-pressed="false">Fintech</button>
+            <button class="filter-button" type="button" data-filter="accessibility" aria-pressed="false">Accessibility</button>
+            <button class="filter-button" type="button" data-filter="tools" aria-pressed="false">Tools & places</button>
+          </div>
+          <span class="mono work-count">SELECTED WORK · 2024—26</span>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-featured" data-category="ai tools">
+            <a class="project-link" href="https://github.com/Charis-E-Shiny/CADVoice" target="_blank" rel="noopener noreferrer" aria-label="View CADVoice on GitHub">
+              <div class="project-visual cad-visual">
+                <img src="assets/cadvoice-room.png" alt="CADVoice room workspace showing a furnished room in the 3D editor" loading="lazy">
+                <span class="visual-index">01 / AI + CREATIVE TOOLS</span>
+                <span class="visual-chip">SAY IT. SEE IT.</span>
+              </div>
+              <div class="project-info">
+                <div class="project-title-line"><h3>CADVoice</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+                <p>Describe a design in plain English. Shape a 3D room or Arduino circuit, then inspect and export it — right in your browser.</p>
+                <div class="project-tags"><span>Natural-language tools</span><span>3D · ECAD</span><span>Local-first</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card" data-category="ai fintech">
+            <a class="project-link" href="https://github.com/Charis-E-Shiny/CredChain" target="_blank" rel="noopener noreferrer" aria-label="View CredChain on GitHub">
+              <div class="project-visual credit-visual">
+                <span class="visual-index">02 / FINTECH + AI</span>
+                <div class="credit-ui" aria-hidden="true">
+                  <div class="credit-ui-top"><span>CC / BORROWER PROFILE</span><span class="credit-secure">● VERIFIED</span></div>
+                  <div class="credit-score"><strong>72</strong><span>TRUST<br>INDEX</span><div class="score-ring"></div></div>
+                  <div class="credit-bars"><span style="--bar: 84%"></span><span style="--bar: 56%"></span><span style="--bar: 70%"></span></div>
+                  <div class="credit-ui-bottom"><span>AI ASSESSMENT</span><span>ON-CHAIN RECORD ↗</span></div>
+                </div>
+                <span class="visual-caption">TRUST, WITH RECEIPTS</span>
+              </div>
+              <div class="project-info">
+                <div class="project-title-line"><h3>CredChain</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+                <p>An academic fintech prototype connecting explainable credit scoring with tamper-evident records and human-approved lending.</p>
+                <div class="project-tags"><span>Fintech</span><span>Machine learning</span><span>Blockchain</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card" data-category="fintech">
+            <a class="project-link" href="https://github.com/Charis-E-Shiny/MoneySplit" target="_blank" rel="noopener noreferrer" aria-label="View MoneySplit on GitHub">
+              <div class="project-visual money-visual">
+                <span class="visual-index">03 / FINTECH</span>
+                <div class="money-ui" aria-hidden="true">
+                  <div class="money-top"><span>PAISA VASOOL</span><span>GROUP / 04</span></div>
+                  <span class="money-caption">WEEKEND IN GOA</span>
+                  <div class="money-total">₹ 8,420<span>GROUP SPEND</span></div>
+                  <div class="money-people"><i>R</i><i>A</i><i>S</i><i>+</i><span>4 people in sync</span></div>
+                  <div class="money-balance"><span>YOU'RE OWED</span><strong>₹ 1,250 ↗</strong></div>
+                </div>
+                <span class="visual-caption">POOL. OPTIMIZE. PAY. TOGETHER.</span>
+              </div>
+              <div class="project-info">
+                <div class="project-title-line"><h3>MoneySplit</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+                <p>A shared-expense app prototype for groups: keep a ledger, compare sample payment offers, and decide on shared purchases.</p>
+                <div class="project-tags"><span>Flutter</span><span>Firebase</span><span>Android</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card" data-category="ai accessibility">
+            <a class="project-link" href="https://github.com/Charis-E-Shiny/CAMOT-Sign" target="_blank" rel="noopener noreferrer" aria-label="View CAMOT Sign on GitHub">
+              <div class="project-visual sign-visual">
+                <span class="visual-index">04 / AI + ACCESSIBILITY</span>
+                <div class="sign-window" aria-hidden="true">
+                  <span class="sign-rec">● LIVE INFERENCE</span>
+                  <div class="sign-gesture"><span class="gesture-palm"></span><i class="finger f1"></i><i class="finger f2"></i><i class="finger f3"></i><i class="finger f4"></i><i class="finger f5"></i></div>
+                  <div class="sign-output"><span>MODEL OUTPUT</span><strong>computer</strong><small>CAMOT + I3D · VIDEO DEMO</small></div>
+                </div>
+                <span class="visual-caption">A SMALL VOCABULARY. A BIG IDEA.</span>
+              </div>
+              <div class="project-info">
+                <div class="project-title-line"><h3>CAMOT-Sign</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+                <p>A sign-recognition research prototype for three ASL words, with a browser demo and a reproducible video-model pipeline.</p>
+                <div class="project-tags"><span>Computer vision</span><span>PyTorch</span><span>Research prototype</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card" data-category="tools">
+            <a class="project-link" href="https://github.com/Charis-E-Shiny/BusGo" target="_blank" rel="noopener noreferrer" aria-label="View BusGo on GitHub">
+              <div class="project-visual bus-visual">
+                <span class="visual-index">05 / MOBILITY</span>
+                <div class="bus-map" aria-hidden="true">
+                  <span class="map-route route-a"></span><span class="map-route route-b"></span>
+                  <span class="map-pin pin-a">A</span><span class="map-pin pin-b">B</span><span class="map-you">YOU</span>
+                  <div class="bus-ticket"><span>YOUR NEXT STOP</span><strong>Indiranagar</strong><small>ROUTE 500D · SAMPLE</small></div>
+                </div>
+                <span class="visual-caption">A LITTLE MORE CONFIDENT OUT THERE.</span>
+              </div>
+              <div class="project-info">
+                <div class="project-title-line"><h3>BusGo</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+                <p>A Bengaluru bus-travel prototype for route search, nearby stops, favourites, and an SOS flow. Arrival schedules are sample data.</p>
+                <div class="project-tags"><span>Kotlin</span><span>Google Maps</span><span>Android</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card" data-category="tools">
+            <a class="project-link" href="https://github.com/Charis-E-Shiny/BMC-Project-DBMS" target="_blank" rel="noopener noreferrer" aria-label="View BMC Generator on GitHub">
+              <div class="project-visual bmc-visual">
+                <span class="visual-index">06 / TOOLS FOR IDEAS</span>
+                <div class="bmc-grid" aria-hidden="true">
+                  <span>KEY PARTNERS</span><span>KEY ACTIVITIES</span><span>VALUE PROP.</span><span>CUSTOMERS</span><span>REVENUE</span>
+                  <i class="bmc-note note-one"></i><i class="bmc-note note-two"></i><i class="bmc-note note-three"></i>
+                  <strong>MAKE THE IDEA<br>MAKE SENSE.</strong>
+                </div>
+                <span class="visual-caption">A CANVAS FOR WHAT'S NEXT.</span>
+              </div>
+              <div class="project-info">
+                <div class="project-title-line"><h3>BMC Generator</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+                <p>A full-stack tool to help early-stage teams draft and organize a startup business model canvas.</p>
+                <div class="project-tags"><span>Full-stack</span><span>Startups</span><span>Archived build</span></div>
+              </div>
+            </a>
+          </article>
+        </div>
+        <p class="work-footnote"><span aria-hidden="true">✳</span> Project cards link to their repositories. Illustrated panels are portfolio-made previews; CADVoice images are real screenshots from its repository.</p>
+      </section>
+
+      <section class="arcade-section section-wrap" id="arcade" aria-labelledby="arcade-title">
+        <div class="section-heading arcade-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-index">03</span> A LITTLE SIDE QUEST</p>
+            <h2 id="arcade-title">Welcome to<br>my corner of the internet<span class="hero-period">.</span></h2>
+          </div>
+          <p class="section-note">Wander around. Meet the projects.<br>There are no wrong turns here.</p>
+        </div>
+        <div class="arcade-shell">
+          <div class="arcade-topbar">
+            <div class="arcade-brand"><span class="arcade-pixel">✳</span><span>CHARIS.EXE <small>PERSONAL ARCADE · V 1.0</small></span></div>
+            <div class="arcade-status"><span class="live-dot"></span> <span id="arcade-location">YOU ARE AT: THE LOBBY</span></div>
+            <span class="mono arcade-score">PLAYER 01 <i>✦ 000</i></span>
+          </div>
+          <div class="arcade-screen">
+            <canvas id="arcade-canvas" width="900" height="440" tabindex="0" aria-label="Interactive portfolio map. Use the arrow keys or WASD to move around, or choose a destination below."></canvas>
+            <div class="arcade-prompt" id="arcade-prompt" aria-live="polite">MOVE WITH ARROW KEYS / WASD <span>OR PICK A DESTINATION BELOW ↓</span></div>
+          </div>
+          <div class="arcade-controls">
+            <div class="dpad" aria-label="Movement controls">
+              <button type="button" data-move="up" aria-label="Move up">↑</button>
+              <button type="button" data-move="left" aria-label="Move left">←</button>
+              <button type="button" data-move="down" aria-label="Move down">↓</button>
+              <button type="button" data-move="right" aria-label="Move right">→</button>
+            </div>
+            <div class="arcade-destinations" role="group" aria-label="Choose an arcade destination">
+              <button type="button" data-zone="ai">01 <span>AI LAB</span></button>
+              <button type="button" data-zone="fintech">02 <span>FINTECH CAFE</span></button>
+              <button type="button" data-zone="mobility">03 <span>MOBILITY BAY</span></button>
+              <button type="button" data-zone="accessibility">04 <span>ACCESSIBILITY STUDIO</span></button>
+            </div>
+            <a class="arcade-exit" href="#work">BROWSE THE PROJECTS <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="arcade-note">A tiny world, assembled from the things I care about. No quests required, but there are projects in every room.</p>
+        </div>
+      </section>
+
+      <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
+        <div class="about-top">
+          <p class="eyebrow"><span class="eyebrow-index">04</span> THE HUMAN BEHIND THE TABS</p>
+          <span class="mono about-coordinates">12°58′ N · 77°35′ E</span>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h2 id="about-title">Curiosity first.<br>Code follows<span class="hero-period">.</span></h2>
+            <p class="about-lead">I'm Charis — a builder who likes asking what technology could feel like when it works for more people.</p>
+            <p>These projects take me from natural-language CAD to group finance, from bus routes around Bengaluru to experiments in sign recognition. I'm drawn to the messy, interesting space between an ambitious idea and a useful thing someone can actually try.</p>
+            <p>Still learning, still shipping, still asking better questions.</p>
+            <div class="about-links">
+              <a href="https://github.com/Charis-E-Shiny" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/charis-e-shiny-9a7680325/" target="_blank" rel="noopener noreferrer">LINKEDIN <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-photo-wrap">
+              <img src="assets/profile.png" alt="Charis E Shiny" width="100" height="100" loading="lazy">
+              <span class="about-sticker">HI<br>THERE!</span>
+            </div>
+            <div class="about-card-bottom">
+              <span class="mono">BASED IN</span><strong>Bengaluru, India</strong>
+              <span class="mono">KNOWN TO COLLECT</span><strong>Ideas, open tabs & side quests</strong>
+              <span class="mono">CURRENT STATUS</span><strong><span class="live-dot"></span> Curious about what's next</strong>
+            </div>
+            <span class="about-card-star" aria-hidden="true">✳</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="picks-section section-wrap" id="picks" aria-labelledby="picks-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-index">05</span> OFF THE CLOCK</p>
+            <h2 id="picks-title">A few favorites<br>from my shelf<span class="hero-period">.</span></h2>
+          </div>
+          <p class="section-note">A detective, a mind reader,<br>and a very clever rival.</p>
+        </div>
+        <div class="picks-grid">
+          <article class="pick-card">
+            <div class="pick-art pick-holmes" aria-hidden="true">
+              <span class="pick-art-label">THE CASE FILES</span>
+              <span class="holmes-lens"></span>
+              <span class="holmes-mark">221<br>B</span>
+              <span class="pick-art-title">SHERLOCK<br>HOLMES</span>
+              <span class="pick-art-foot">LOOK CLOSER.</span>
+            </div>
+            <div class="pick-info">
+              <span class="pick-type">BOOK · DETECTIVE FICTION</span>
+              <h3>Sherlock Holmes</h3>
+              <p>Classic case files, sharp observations, and the clue everyone else missed.</p>
+            </div>
+          </article>
+          <article class="pick-card">
+            <div class="pick-art pick-mentalist" aria-hidden="true">
+              <span class="pick-art-label">THE OBSERVER</span>
+              <span class="mentalist-sun"></span>
+              <span class="mentalist-line"></span>
+              <span class="pick-art-title">THE<br>MENTALIST</span>
+              <span class="pick-art-foot">READ BETWEEN THE LINES.</span>
+            </div>
+            <div class="pick-info">
+              <span class="pick-type">SERIES · MYSTERY</span>
+              <h3>The Mentalist</h3>
+              <p>Persuasion, pattern-spotting, and a detective who is always three steps ahead.</p>
+            </div>
+          </article>
+          <article class="pick-card">
+            <div class="pick-art pick-moriarty" aria-hidden="true">
+              <span class="pick-art-label">A DIFFERENT POINT OF VIEW</span>
+              <span class="moriarty-star">✳</span>
+              <span class="moriarty-orbit"></span>
+              <span class="pick-art-title">MORIARTY<br>THE PATRIOT</span>
+              <span class="pick-art-foot">THE OTHER SIDE OF THE STORY.</span>
+            </div>
+            <div class="pick-info">
+              <span class="pick-type">ANIME · PERIOD DRAMA</span>
+              <h3>Moriarty the Patriot</h3>
+              <p>A clever reframe of a familiar legend, full of strategy, ideals, and intrigue.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-section section-wrap" aria-labelledby="contact-title">
+        <p class="eyebrow">THAT'S THE SHORT VERSION</p>
+        <h2 id="contact-title">Got a good question?<br><span>I'm all ears.</span></h2>
+        <a class="button button-lime" href="https://github.com/Charis-E-Shiny" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+        <p class="contact-note">Open to interesting collaborations, thoughtful conversations, and projects that do a little good.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer section-wrap">
+      <a class="footer-brand" href="#home">CHARIS E SHINY <span>✳</span></a>
+      <span class="footer-note">MADE WITH INTENTION, IN BENGALURU</span>
+      <a class="back-to-top" href="#home">BACK TO THE TOP ↑</a>
+      <span class="footer-year">© <span id="year">2026</span></span>
+    </footer>
+  </body>
+</html>
