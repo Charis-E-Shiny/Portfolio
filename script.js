@@ -66,7 +66,7 @@ themeToggle?.addEventListener("click", () => {
   else document.body.dataset.theme = nextTheme;
   window.localStorage.setItem("portfolio-theme", nextTheme);
   updateThemeControl();
-  drawArcade();
+  window.dispatchEvent(new Event("portfolio-theme-change"));
 });
 
 const clockTime = document.querySelector("#clock-time");
@@ -112,6 +112,155 @@ filters.forEach((filterButton) => {
     });
   });
 });
+
+const mapViewport = document.querySelector("#project-map-viewport");
+const mapStations = document.querySelectorAll(".map-station");
+const mapFilterButtons = document.querySelectorAll("[data-map-filter]");
+const mapProgressFill = document.querySelector("#map-progress-fill");
+const mapCount = document.querySelector(".work-count");
+
+function updateMapProgress() {
+  if (!mapViewport || !mapProgressFill) return;
+  const maxScroll = mapViewport.scrollWidth - mapViewport.clientWidth;
+  const progress = maxScroll > 0 ? mapViewport.scrollLeft / maxScroll : 0;
+  mapProgressFill.style.width = `${progress * 100}%`;
+}
+
+function applyMapFilter(category) {
+  if (!mapStations.length || !mapFilterButtons.length) return;
+  const validCategory = Array.from(mapFilterButtons).some((button) => button.dataset.mapFilter === category);
+  const selectedCategory = validCategory ? category : "all";
+  mapFilterButtons.forEach((button) => {
+    const selected = button.dataset.mapFilter === selectedCategory;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  mapStations.forEach((station) => {
+    const categories = station.dataset.category.split(" ");
+    station.hidden = selectedCategory !== "all" && !categories.includes(selectedCategory);
+  });
+  if (mapCount) {
+    const visibleCount = Array.from(mapStations).filter((station) => !station.hidden).length;
+    mapCount.textContent = `${String(visibleCount).padStart(2, "0")} DESTINATIONS`;
+  }
+  updateMapProgress();
+}
+
+mapFilterButtons.forEach((button) => {
+  button.addEventListener("click", () => applyMapFilter(button.dataset.mapFilter));
+});
+
+if (mapFilterButtons.length) {
+  const requestedCategory = new URLSearchParams(window.location.search).get("category");
+  if (requestedCategory) applyMapFilter(requestedCategory);
+}
+
+document.querySelectorAll("[data-pan]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!mapViewport) return;
+    mapViewport.scrollBy({
+      left: Number(button.dataset.pan) * mapViewport.clientWidth * 0.75,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  });
+});
+
+if (mapViewport) {
+  let dragStart = null;
+  mapViewport.addEventListener("scroll", updateMapProgress, { passive: true });
+  mapViewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    dragStart = { x: event.clientX, scroll: mapViewport.scrollLeft, moved: false, pointerId: event.pointerId };
+  });
+  mapViewport.addEventListener("pointermove", (event) => {
+    if (!dragStart) return;
+    const delta = event.clientX - dragStart.x;
+    if (Math.abs(delta) > 4 && !dragStart.moved) {
+      dragStart.moved = true;
+      mapViewport.setPointerCapture(dragStart.pointerId);
+    }
+    if (dragStart.moved) {
+      event.preventDefault();
+      mapViewport.classList.add("is-dragging");
+      mapViewport.scrollLeft = dragStart.scroll - delta;
+    }
+  });
+  const endMapDrag = () => {
+    dragStart = null;
+    mapViewport.classList.remove("is-dragging");
+  };
+  mapViewport.addEventListener("pointerup", endMapDrag);
+  mapViewport.addEventListener("pointercancel", endMapDrag);
+  mapViewport.addEventListener("wheel", (event) => {
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    mapViewport.scrollLeft += event.deltaY;
+  }, { passive: false });
+  mapViewport.addEventListener("keydown", (event) => {
+    if (event.target !== mapViewport || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    mapViewport.scrollBy({ left: event.key === "ArrowRight" ? 280 : -280, behavior: "smooth" });
+  });
+  window.addEventListener("resize", updateMapProgress);
+  updateMapProgress();
+}
+
+const revealElements = document.querySelectorAll(
+  ".hero-copy, .portrait-card, .radio-content, .section-heading, .page-intro, .world-heading, .project-card, .map-link-banner, .category-card, .arcade-teaser, .about-grid, .picks-grid, .about-field-notes, .entertainment-item, .world-stage, .project-detail-hero, .project-story, .project-gallery",
+);
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in-view");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+  revealElements.forEach((element, index) => {
+    element.classList.add("reveal-on-scroll");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach((element) => element.classList.add("is-in-view"));
+}
+
+const scrollProgress = document.querySelector("#scroll-progress") || (() => {
+  const element = document.createElement("div");
+  element.className = "scroll-progress";
+  element.setAttribute("aria-hidden", "true");
+  const fill = document.createElement("span");
+  element.append(fill);
+  document.body.prepend(element);
+  return element;
+})();
+const scrollProgressFill = scrollProgress.querySelector("span");
+let scrollUpdatePending = false;
+
+function updateScrollProgress() {
+  if (scrollUpdatePending) return;
+  scrollUpdatePending = true;
+  window.requestAnimationFrame(() => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    if (scrollProgressFill) scrollProgressFill.style.transform = `scaleX(${progress})`;
+    scrollUpdatePending = false;
+  });
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+
+const worldLoading = document.querySelector("#world-loading");
+if (worldLoading) {
+  window.setTimeout(() => {
+    if (worldLoading.hidden) return;
+    worldLoading.classList.add("world-error");
+    worldLoading.innerHTML = "<strong>THE WORLD COULD NOT LOAD</strong><span>CHECK WEBGL OR YOUR CONNECTION · USE THE PROJECT MAP BELOW</span>";
+  }, 12000);
+}
 
 const radioTracks = [
   {
@@ -209,211 +358,6 @@ radioPlay?.addEventListener("click", () => {
 });
 
 selectTrack(selectedTrack);
-
-const canvas = document.querySelector("#arcade-canvas");
-const context = canvas?.getContext("2d");
-const locationLabel = document.querySelector("#arcade-location");
-const arcadePrompt = document.querySelector("#arcade-prompt");
-const zoneButtons = document.querySelectorAll("[data-zone]");
-const zones = [
-  { id: "ai", name: "AI LAB", title: "CADVoice · CAMOT-Sign", x: 210, y: 120, color: "#d3d3d3" },
-  { id: "fintech", name: "FINTECH CAFE", title: "CredChain · MoneySplit", x: 690, y: 120, color: "#8e8e8e" },
-  { id: "mobility", name: "MOBILITY BAY", title: "BusGo · Bengaluru", x: 210, y: 330, color: "#b5b5b5" },
-  { id: "accessibility", name: "ACCESSIBILITY STUDIO", title: "CAMOT-Sign · inclusive tech", x: 690, y: 330, color: "#a0a0a0" },
-];
-const player = { x: 450, y: 220 };
-let activeZone = null;
-const world = { width: 900, height: 440 };
-
-function arcadePalette() {
-  const isLight = document.body.dataset.theme === "light";
-  return {
-    background: isLight ? "#dedede" : "#171717",
-    grid: isLight ? "rgba(35, 35, 35, .08)" : "rgba(210, 210, 210, .07)",
-    path: isLight ? "rgba(73, 73, 73, .24)" : "rgba(195, 195, 195, .18)",
-    text: isLight ? "#262626" : "#e4e4e4",
-    muted: isLight ? "#666666" : "#858585",
-  };
-}
-
-function roundedRect(ctx, x, y, width, height, radius) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
-}
-
-function drawArcade() {
-  if (!canvas || !context) return;
-  const palette = arcadePalette();
-  const pixelRatio = window.devicePixelRatio || 1;
-  const displayWidth = Math.max(1, canvas.clientWidth);
-  const displayHeight = displayWidth * world.height / world.width;
-  canvas.style.height = `${displayHeight}px`;
-  canvas.width = Math.round(displayWidth * pixelRatio);
-  canvas.height = Math.round(displayHeight * pixelRatio);
-  context.setTransform(canvas.width / world.width, 0, 0, canvas.height / world.height, 0, 0);
-  context.fillStyle = palette.background;
-  context.fillRect(0, 0, world.width, world.height);
-
-  context.strokeStyle = palette.grid;
-  context.lineWidth = 1;
-  for (let x = 20; x < world.width; x += 32) {
-    context.beginPath();
-    context.moveTo(x, 0);
-    context.lineTo(x, world.height);
-    context.stroke();
-  }
-  for (let y = 16; y < world.height; y += 32) {
-    context.beginPath();
-    context.moveTo(0, y);
-    context.lineTo(world.width, y);
-    context.stroke();
-  }
-
-  context.strokeStyle = palette.path;
-  context.lineWidth = 2;
-  context.setLineDash([6, 8]);
-  context.beginPath();
-  context.moveTo(450, 220);
-  context.lineTo(210, 120);
-  context.moveTo(450, 220);
-  context.lineTo(690, 120);
-  context.moveTo(450, 220);
-  context.lineTo(210, 330);
-  context.moveTo(450, 220);
-  context.lineTo(690, 330);
-  context.stroke();
-  context.setLineDash([]);
-
-  zones.forEach((zone) => {
-    const selected = activeZone?.id === zone.id;
-    context.globalAlpha = selected ? 0.22 : 0.12;
-    context.fillStyle = zone.color;
-    context.beginPath();
-    context.arc(zone.x, zone.y, selected ? 62 : 54, 0, Math.PI * 2);
-    context.fill();
-    context.globalAlpha = 1;
-    context.strokeStyle = zone.color;
-    context.lineWidth = selected ? 2 : 1;
-    context.beginPath();
-    context.arc(zone.x, zone.y, selected ? 39 : 33, 0, Math.PI * 2);
-    context.stroke();
-    context.fillStyle = zone.color;
-    context.beginPath();
-    context.arc(zone.x, zone.y, 3, 0, Math.PI * 2);
-    context.fill();
-    context.textAlign = "center";
-    context.fillStyle = palette.text;
-    context.font = "500 11px Arial, sans-serif";
-    context.fillText(zone.name, zone.x, zone.y + 61);
-    context.fillStyle = palette.muted;
-    context.font = "9px Arial, sans-serif";
-    context.fillText(zone.title, zone.x, zone.y + 77);
-  });
-
-  context.save();
-  context.translate(player.x, player.y);
-  context.fillStyle = "rgba(0, 0, 0, .24)";
-  roundedRect(context, -12, -9, 26, 28, 4);
-  context.fill();
-  context.fillStyle = "#d3d3d3";
-  roundedRect(context, -11, -11, 22, 23, 4);
-  context.fill();
-  context.fillStyle = "#282828";
-  context.font = "600 10px Arial, sans-serif";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillText("C", 0, 0);
-  context.fillStyle = palette.text;
-  context.font = "8px Arial, sans-serif";
-  context.fillText("YOU", 0, 22);
-  context.restore();
-
-  if (!activeZone) {
-    context.fillStyle = palette.muted;
-    context.textAlign = "center";
-    context.font = "9px Arial, sans-serif";
-    context.fillText("THE LOBBY", 450, 260);
-  }
-}
-
-function updateArcadeLocation() {
-  const nearest = zones.find((zone) => Math.hypot(player.x - zone.x, player.y - zone.y) < 70) || null;
-  activeZone = nearest;
-  const location = nearest ? nearest.name : "THE LOBBY";
-  if (locationLabel) locationLabel.textContent = `YOU ARE AT: ${location}`;
-  if (arcadePrompt) {
-    arcadePrompt.innerHTML = nearest
-      ? `<strong>${nearest.name}</strong> · ${nearest.title} <span>— PICK ANOTHER DESTINATION ↓</span>`
-      : "MOVE WITH ARROW KEYS / WASD <span>OR PICK A DESTINATION BELOW ↓</span>";
-  }
-  zoneButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.zone === nearest?.id));
-  drawArcade();
-}
-
-function movePlayer(dx, dy) {
-  player.x = Math.max(35, Math.min(world.width - 35, player.x + dx));
-  player.y = Math.max(32, Math.min(world.height - 40, player.y + dy));
-  updateArcadeLocation();
-}
-
-const arcadeMoves = {
-  ArrowUp: [0, -22],
-  w: [0, -22],
-  W: [0, -22],
-  ArrowDown: [0, 22],
-  s: [0, 22],
-  S: [0, 22],
-  ArrowLeft: [-22, 0],
-  a: [-22, 0],
-  A: [-22, 0],
-  ArrowRight: [22, 0],
-  d: [22, 0],
-  D: [22, 0],
-};
-
-canvas?.addEventListener("keydown", (event) => {
-  const direction = arcadeMoves[event.key];
-  if (!direction) return;
-  event.preventDefault();
-  movePlayer(direction[0], direction[1]);
-});
-
-document.querySelectorAll("[data-move]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const direction = button.dataset.move;
-    const steps = {
-      up: [0, -38],
-      down: [0, 38],
-      left: [-38, 0],
-      right: [38, 0],
-    };
-    const [dx, dy] = steps[direction];
-    movePlayer(dx, dy);
-    canvas?.focus();
-  });
-});
-
-zoneButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const zone = zones.find((item) => item.id === button.dataset.zone);
-    if (!zone) return;
-    player.x = zone.x;
-    player.y = zone.y;
-    updateArcadeLocation();
-    canvas?.focus();
-  });
-});
-
-canvas?.addEventListener("click", (event) => {
-  const bounds = canvas.getBoundingClientRect();
-  player.x = (event.clientX - bounds.left) / bounds.width * world.width;
-  player.y = (event.clientY - bounds.top) / bounds.height * world.height;
-  updateArcadeLocation();
-  canvas.focus();
-});
-
-window.addEventListener("resize", drawArcade);
-updateArcadeLocation();
 
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());

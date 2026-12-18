@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Walk around Charis E Shiny's original 3D portfolio world. Explore and open the project exhibits.">
+    <title>The 3D arcade — Charis E Shiny</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="script.js" defer></script>
+    <script type="module" src="arcade-3d.js"></script>
+  </head>
+  <body>
+    <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Charis E Shiny, home"><span class="brand-mark">C<span>✳</span></span><span class="brand-name">CHARIS E SHINY<small>INDEPENDENTLY CURIOUS</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="work.html">Work <span>06</span></a><a href="arcade.html" aria-current="page">Arcade <span>↗</span></a><a href="entertainment.html">Entertainment <span>↗</span></a><a href="about.html">About <span>↗</span></a>
+      </nav>
+      <div class="header-actions"><span class="live-status"><span class="live-dot"></span> PLAYER 01 · CHARIS</span><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button></div>
+    </header>
+
+    <main class="world-page section-wrap" id="main">
+      <section class="world-heading">
+        <div><p class="eyebrow"><span class="eyebrow-index">01</span> CHARIS.EXE · A WALKABLE PORTFOLIO</p><h1>A small world<br>of <span>things I make.</span></h1></div>
+        <p>You're in the driver's seat. Orbit the scene, pan the camera, take a walk, and visit each little project space. Try WASD or the arrow keys.</p>
+      </section>
+
+      <div class="world-stage" id="world-stage">
+        <canvas id="world-canvas" tabindex="0" aria-label="A 3D walkable world containing six project exhibits"></canvas>
+        <div class="world-loading" id="world-loading" role="status"><strong>SETTING THE SCENE</strong><span>LOADING THE WORLD · ONE MOMENT</span></div>
+        <div class="world-hud">
+          <div class="world-zone-status"><span></span><span id="world-location">THE COMMONS</span></div>
+          <div class="world-controls-hint">DRAG TO ORBIT · RIGHT-DRAG TO PAN · SCROLL TO ZOOM<br>WASD / ARROWS TO WALK · E TO OPEN A NEARBY EXHIBIT</div>
+        </div>
+        <div class="world-interaction">
+          <div class="world-interaction-card" aria-live="polite">
+            <span class="mono" id="world-category">THE COMMONS · BENGALURU, INDIA</span>
+            <h2 id="world-project-title">Welcome to my world.</h2>
+            <p id="world-project-copy">Walk toward a building to see what's inside. Click the ground to move there automatically.</p>
+            <a id="world-project-link" href="work.html">BROWSE THE PROJECT MAP <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="world-dpad" aria-label="Move your character">
+            <button type="button" data-world-move="forward" aria-label="Walk forward">↑</button>
+            <button type="button" data-world-move="left" aria-label="Walk left">←</button>
+            <button type="button" data-world-move="back" aria-label="Walk backward">↓</button>
+            <button type="button" data-world-move="right" aria-label="Walk right">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="world-toolbar">
+        <p id="world-instruction">Pick a destination, or explore at your own pace.</p>
+        <button type="button" id="world-reset">RESET CAMERA + PLAYER</button>
+      </div>
+      <div class="world-project-list" role="group" aria-label="Choose a project destination">
+        <button type="button" data-world-destination="cadvoice">01 · CADVoice</button>
+        <button type="button" data-world-destination="credchain">02 · CredChain</button>
+        <button type="button" data-world-destination="moneysplit">03 · MoneySplit</button>
+        <button type="button" data-world-destination="busgo">04 · BusGo</button>
+        <button type="button" data-world-destination="camot-sign">05 · CAMOT-Sign</button>
+        <button type="button" data-world-destination="bmc-generator">06 · BMC Generator</button>
+      </div>
+      <p class="world-footnote">An original WebGL scene, built for this portfolio. It loads Three.js from jsDelivr; use the project map if WebGL or the CDN is unavailable.</p>
+    </main>
+    <footer class="site-footer section-wrap"><a class="footer-brand" href="index.html">CHARIS E SHINY <span>✳</span></a><span class="footer-note">MADE WITH INTENTION, IN BENGALURU</span><a class="back-to-top" href="#main">BACK TO THE TOP ↑</a><span class="footer-year">© <span id="year">2026</span></span></footer>
+  </body>
+</html>

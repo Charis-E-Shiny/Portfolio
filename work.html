@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Explore Charis E Shiny's work across AI, fintech, accessibility, mobility, and creative tools.">
+    <title>Work map — Charis E Shiny</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Charis E Shiny, home"><span class="brand-mark">C<span>✳</span></span><span class="brand-name">CHARIS E SHINY<small>INDEPENDENTLY CURIOUS</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="work.html" aria-current="page">Work <span>06</span></a><a href="arcade.html">Arcade <span>↗</span></a><a href="entertainment.html">Entertainment <span>↗</span></a><a href="about.html">About <span>↗</span></a>
+      </nav>
+      <div class="header-actions"><span class="live-status"><span class="live-dot"></span> AVAILABLE FOR WHAT'S NEXT</span><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span></button></div>
+    </header>
+
+    <main class="section-wrap" id="main">
+      <section class="page-intro">
+        <p class="eyebrow"><span class="eyebrow-index">01</span> THE PROJECT ARCHIVE · DRAG TO PAN</p>
+        <h1>Different worlds.<br><span>One curious mind.</span></h1>
+        <p>A moving map of projects, prototypes, and questions I wanted to follow. Drag the landscape, swipe on touch, or use the arrows. Each stop opens its own project page.</p>
+      </section>
+
+      <div class="work-toolbar">
+        <div class="filter-list" role="group" aria-label="Filter work map">
+          <button class="filter-button is-active" type="button" data-map-filter="all" aria-pressed="true">Everything <span>06</span></button>
+          <button class="filter-button" type="button" data-map-filter="ai" aria-pressed="false">AI / ML</button>
+          <button class="filter-button" type="button" data-map-filter="fintech" aria-pressed="false">Fintech</button>
+          <button class="filter-button" type="button" data-map-filter="accessibility" aria-pressed="false">Accessibility</button>
+          <button class="filter-button" type="button" data-map-filter="tools" aria-pressed="false">Tools & places</button>
+        </div>
+        <span class="mono work-count">06 DESTINATIONS</span>
+      </div>
+
+      <div class="map-toolbar">
+        <span class="map-instructions">CLICK + DRAG TO PAN · SWIPE ON MOBILE · SCROLL TO EXPLORE</span>
+        <div class="map-controls" aria-label="Pan the project map">
+          <button type="button" data-pan="-1" aria-label="Pan map left">←</button>
+          <button type="button" data-pan="1" aria-label="Pan map right">→</button>
+        </div>
+      </div>
+      <div class="map-progress" aria-hidden="true"><span id="map-progress-fill"></span></div>
+      <div class="map-viewport" id="project-map-viewport" tabindex="0" role="region" aria-label="Horizontal map of six projects. Use left and right arrows to pan.">
+        <div class="map-track">
+          <article class="map-station" data-category="ai tools">
+            <span class="map-station-marker">01</span>
+            <a href="projects/cadvoice.html" aria-label="Open CADVoice project page">
+              <div class="map-station-visual"><img src="assets/cadvoice-room.png" alt="CADVoice 3D room workspace" loading="lazy"><span class="map-visual-label">AI · CREATIVE TOOLS</span></div>
+              <div class="map-station-info"><span class="mono">LOCAL-FIRST · BROWSER-BASED</span><h2>CADVoice <span>↗</span></h2><p>Natural-language commands meet 3D room design and circuit layouts.</p><span class="map-open">OPEN PROJECT <span>↗</span></span></div>
+            </a>
+          </article>
+          <article class="map-station" data-category="ai fintech">
+            <span class="map-station-marker">02</span>
+            <a href="projects/credchain.html" aria-label="Open CredChain project page">
+              <div class="map-station-visual detail-graphic--finance"><span class="preview-mark">C / 72</span><span class="map-visual-label">AI · FINTECH</span></div>
+              <div class="map-station-info"><span class="mono">EXPLAINABLE RISK · VERIFIED RECORDS</span><h2>CredChain <span>↗</span></h2><p>An academic prototype for human-reviewed, AI-assisted micro-lending.</p><span class="map-open">OPEN PROJECT <span>↗</span></span></div>
+            </a>
+          </article>
+          <article class="map-station" data-category="fintech">
+            <span class="map-station-marker">03</span>
+            <a href="projects/moneysplit.html" aria-label="Open MoneySplit project page">
+              <div class="map-station-visual detail-graphic--money"><span class="preview-mark">₹ / 04</span><span class="map-visual-label">GROUP FINANCE</span></div>
+              <div class="map-station-info"><span class="mono">PAISA VASOOL · ANDROID</span><h2>MoneySplit <span>↗</span></h2><p>A shared-expense ledger with group decisions and sample payment offers.</p><span class="map-open">OPEN PROJECT <span>↗</span></span></div>
+            </a>
+          </article>
+          <article class="map-station" data-category="tools">
+            <span class="map-station-marker">04</span>
+            <a href="projects/busgo.html" aria-label="Open BusGo project page">
+              <div class="map-station-visual detail-graphic--bus"><span class="preview-mark">B / G</span><span class="map-visual-label">MOBILITY · BENGALURU</span></div>
+              <div class="map-station-info"><span class="mono">ROUTES · NEARBY STOPS · SOS</span><h2>BusGo <span>↗</span></h2><p>A Bengaluru bus-travel prototype for finding routes and nearby stops.</p><span class="map-open">OPEN PROJECT <span>↗</span></span></div>
+            </a>
+          </article>
+          <article class="map-station" data-category="ai accessibility">
+            <span class="map-station-marker">05</span>
+            <a href="projects/camot-sign.html" aria-label="Open CAMOT-Sign project page">
+              <div class="map-station-visual detail-graphic--sign"><span class="preview-mark">A → Z</span><span class="map-visual-label">AI · ACCESSIBILITY</span></div>
+              <div class="map-station-info"><span class="mono">VIDEO · SIGN RECOGNITION</span><h2>CAMOT-Sign <span>↗</span></h2><p>A small-vocabulary ASL research prototype with a browser demo.</p><span class="map-open">OPEN PROJECT <span>↗</span></span></div>
+            </a>
+          </article>
+          <article class="map-station" data-category="tools">
+            <span class="map-station-marker">06</span>
+            <a href="projects/bmc-generator.html" aria-label="Open BMC Generator project page">
+              <div class="map-station-visual detail-graphic--bmc"><span class="preview-mark">BMC / 9</span><span class="map-visual-label">STARTUP TOOLS</span></div>
+              <div class="map-station-info"><span class="mono">FULL-STACK · ARCHIVED BUILD</span><h2>BMC Generator <span>↗</span></h2><p>A full-stack canvas for drafting a startup business model.</p><span class="map-open">OPEN PROJECT <span>↗</span></span></div>
+            </a>
+          </article>
+        </div>
+      </div>
+      <div class="map-note"><span>THE MAP IS A PLAYFUL INDEX, NOT A SCALE MODEL.</span><a href="arcade.html">Want to walk around instead? Enter the 3D arcade ↗</a></div>
+    </main>
+
+    <footer class="site-footer section-wrap"><a class="footer-brand" href="index.html">CHARIS E SHINY <span>✳</span></a><span class="footer-note">MADE WITH INTENTION, IN BENGALURU</span><a class="back-to-top" href="#main">BACK TO THE TOP ↑</a><span class="footer-year">© <span id="year">2026</span></span></footer>
+  </body>
+</html>

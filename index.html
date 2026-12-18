@@ -14,6 +14,7 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
 
     <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
       <div class="intro-grain" aria-hidden="true"></div>
@@ -39,15 +40,15 @@
     <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="Charis E Shiny, home">
+      <a class="brand" href="index.html" aria-label="Charis E Shiny, home">
         <span class="brand-mark">C<span>✳</span></span>
         <span class="brand-name">CHARIS E SHINY<small>INDEPENDENTLY CURIOUS</small></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#work">Selected work <span>06</span></a>
-        <a href="#arcade">Arcade <span>↗</span></a>
-        <a href="#picks">Picks <span>↗</span></a>
-        <a href="#about">A little about me <span>↗</span></a>
+        <a href="work.html">Work <span>06</span></a>
+        <a href="arcade.html">Arcade <span>↗</span></a>
+        <a href="entertainment.html">Entertainment <span>↗</span></a>
+        <a href="about.html">About <span>↗</span></a>
       </nav>
       <div class="header-actions">
         <span class="live-status"><span class="live-dot"></span> AVAILABLE FOR WHAT'S NEXT</span>
@@ -99,8 +100,8 @@
             <p class="pronunciation"><span class="pronunciation-label">SAY IT</span> KAR-is · EE · SHY-nee</p>
             <p class="hero-intro">I like making technology feel a little more human. I build curious things at the intersection of <span>AI, everyday finance, and accessibility</span> — and follow an idea wherever it leads.</p>
             <div class="hero-links">
-              <a class="button button-lime" href="#work">See what I've made <span aria-hidden="true">↓</span></a>
-              <a class="text-link" href="#arcade">Or take the scenic route <span aria-hidden="true">↗</span></a>
+              <a class="button button-lime" href="work.html">See what I've made <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="arcade.html">Or take the scenic route <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="hero-side">
@@ -187,7 +188,7 @@
 
         <div class="project-grid">
           <article class="project-card project-featured" data-category="ai tools">
-            <a class="project-link" href="https://github.com/Charis-E-Shiny/CADVoice" target="_blank" rel="noopener noreferrer" aria-label="View CADVoice on GitHub">
+            <a class="project-link" href="projects/cadvoice.html" aria-label="Read the CADVoice project">
               <div class="project-visual cad-visual">
                 <img src="assets/cadvoice-room.png" alt="CADVoice room workspace showing a furnished room in the 3D editor" loading="lazy">
                 <span class="visual-index">01 / AI + CREATIVE TOOLS</span>
@@ -202,7 +203,7 @@
           </article>
 
           <article class="project-card" data-category="ai fintech">
-            <a class="project-link" href="https://github.com/Charis-E-Shiny/CredChain" target="_blank" rel="noopener noreferrer" aria-label="View CredChain on GitHub">
+            <a class="project-link" href="projects/credchain.html" aria-label="Read the CredChain project">
               <div class="project-visual credit-visual">
                 <span class="visual-index">02 / FINTECH + AI</span>
                 <div class="credit-ui" aria-hidden="true">
@@ -222,7 +223,7 @@
           </article>
 
           <article class="project-card" data-category="fintech">
-            <a class="project-link" href="https://github.com/Charis-E-Shiny/MoneySplit" target="_blank" rel="noopener noreferrer" aria-label="View MoneySplit on GitHub">
+            <a class="project-link" href="projects/moneysplit.html" aria-label="Read the MoneySplit project">
               <div class="project-visual money-visual">
                 <span class="visual-index">03 / FINTECH</span>
                 <div class="money-ui" aria-hidden="true">
@@ -243,7 +244,7 @@
           </article>
 
           <article class="project-card" data-category="ai accessibility">
-            <a class="project-link" href="https://github.com/Charis-E-Shiny/CAMOT-Sign" target="_blank" rel="noopener noreferrer" aria-label="View CAMOT Sign on GitHub">
+            <a class="project-link" href="projects/camot-sign.html" aria-label="Read the CAMOT-Sign project">
               <div class="project-visual sign-visual">
                 <span class="visual-index">04 / AI + ACCESSIBILITY</span>
                 <div class="sign-window" aria-hidden="true">
@@ -262,7 +263,7 @@
           </article>
 
           <article class="project-card" data-category="tools">
-            <a class="project-link" href="https://github.com/Charis-E-Shiny/BusGo" target="_blank" rel="noopener noreferrer" aria-label="View BusGo on GitHub">
+            <a class="project-link" href="projects/busgo.html" aria-label="Read the BusGo project">
               <div class="project-visual bus-visual">
                 <span class="visual-index">05 / MOBILITY</span>
                 <div class="bus-map" aria-hidden="true">
@@ -281,7 +282,7 @@
           </article>
 
           <article class="project-card" data-category="tools">
-            <a class="project-link" href="https://github.com/Charis-E-Shiny/BMC-Project-DBMS" target="_blank" rel="noopener noreferrer" aria-label="View BMC Generator on GitHub">
+            <a class="project-link" href="projects/bmc-generator.html" aria-label="Read the BMC Generator project">
               <div class="project-visual bmc-visual">
                 <span class="visual-index">06 / TOOLS FOR IDEAS</span>
                 <div class="bmc-grid" aria-hidden="true">
@@ -300,48 +301,34 @@
           </article>
         </div>
         <p class="work-footnote"><span aria-hidden="true">✳</span> Project cards link to their repositories. Illustrated panels are portfolio-made previews; CADVoice images are real screenshots from its repository.</p>
+        <a class="map-link-banner" href="work.html"><span>TAKE A PANNING TOUR OF ALL SIX PROJECTS</span><strong>Explore the work map <i aria-hidden="true">↗</i></strong></a>
       </section>
 
-      <section class="arcade-section section-wrap" id="arcade" aria-labelledby="arcade-title">
-        <div class="section-heading arcade-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-index">03</span> A LITTLE SIDE QUEST</p>
-            <h2 id="arcade-title">Welcome to<br>my corner of the internet<span class="hero-period">.</span></h2>
-          </div>
-          <p class="section-note">Wander around. Meet the projects.<br>There are no wrong turns here.</p>
+      <section class="category-section section-wrap" aria-labelledby="category-title">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-index">03</span> A FEW THREADS THAT RUN THROUGH THE WORK</p><h2 id="category-title">Find your<br>way in<span class="hero-period">.</span></h2></div>
+          <p class="section-note">Pick an interest to filter the map.<br>One project can live in more than one place.</p>
         </div>
-        <div class="arcade-shell">
-          <div class="arcade-topbar">
-            <div class="arcade-brand"><span class="arcade-pixel">✳</span><span>CHARIS.EXE <small>PERSONAL ARCADE · V 1.0</small></span></div>
-            <div class="arcade-status"><span class="live-dot"></span> <span id="arcade-location">YOU ARE AT: THE LOBBY</span></div>
-            <span class="mono arcade-score">PLAYER 01 <i>✦ 000</i></span>
-          </div>
-          <div class="arcade-screen">
-            <canvas id="arcade-canvas" width="900" height="440" tabindex="0" aria-label="Interactive portfolio map. Use the arrow keys or WASD to move around, or choose a destination below."></canvas>
-            <div class="arcade-prompt" id="arcade-prompt" aria-live="polite">MOVE WITH ARROW KEYS / WASD <span>OR PICK A DESTINATION BELOW ↓</span></div>
-          </div>
-          <div class="arcade-controls">
-            <div class="dpad" aria-label="Movement controls">
-              <button type="button" data-move="up" aria-label="Move up">↑</button>
-              <button type="button" data-move="left" aria-label="Move left">←</button>
-              <button type="button" data-move="down" aria-label="Move down">↓</button>
-              <button type="button" data-move="right" aria-label="Move right">→</button>
-            </div>
-            <div class="arcade-destinations" role="group" aria-label="Choose an arcade destination">
-              <button type="button" data-zone="ai">01 <span>AI LAB</span></button>
-              <button type="button" data-zone="fintech">02 <span>FINTECH CAFE</span></button>
-              <button type="button" data-zone="mobility">03 <span>MOBILITY BAY</span></button>
-              <button type="button" data-zone="accessibility">04 <span>ACCESSIBILITY STUDIO</span></button>
-            </div>
-            <a class="arcade-exit" href="#work">BROWSE THE PROJECTS <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="arcade-note">A tiny world, assembled from the things I care about. No quests required, but there are projects in every room.</p>
+        <div class="category-grid">
+          <a class="category-card" href="work.html?category=ai"><span class="mono">01 / 03 PROJECTS</span><strong>AI / ML</strong><small>Natural-language tools, explainable models, and computer vision.</small><i aria-hidden="true">↗</i></a>
+          <a class="category-card" href="work.html?category=fintech"><span class="mono">02 PROJECTS</span><strong>Fintech</strong><small>Shared spending, credit, trust, and clearer financial choices.</small><i aria-hidden="true">↗</i></a>
+          <a class="category-card" href="work.html?category=accessibility"><span class="mono">01 PROJECT</span><strong>Accessibility</strong><small>Small experiments in making technology work for more people.</small><i aria-hidden="true">↗</i></a>
+          <a class="category-card" href="work.html?category=tools"><span class="mono">03 PROJECTS</span><strong>Tools & places</strong><small>Creative software, mobility, and tools for getting started.</small><i aria-hidden="true">↗</i></a>
         </div>
+      </section>
+
+      <section class="arcade-teaser section-wrap">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-index">04</span> A LITTLE SIDE QUEST</p>
+          <h2>There's a whole<br>world behind this page<span class="hero-period">.</span></h2>
+        </div>
+        <p>Orbit, pan, and walk through a small 3D world where each place leads to a project. No map required.</p>
+        <a class="button button-lime" href="arcade.html">Enter the 3D arcade <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
         <div class="about-top">
-          <p class="eyebrow"><span class="eyebrow-index">04</span> THE HUMAN BEHIND THE TABS</p>
+          <p class="eyebrow"><span class="eyebrow-index">05</span> THE HUMAN BEHIND THE TABS</p>
           <span class="mono about-coordinates">12°58′ N · 77°35′ E</span>
         </div>
         <div class="about-grid">
@@ -354,6 +341,7 @@
               <a href="https://github.com/Charis-E-Shiny" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
               <a href="https://www.linkedin.com/in/charis-e-shiny-9a7680325/" target="_blank" rel="noopener noreferrer">LINKEDIN <span aria-hidden="true">↗</span></a>
             </div>
+            <a class="about-more-link" href="about.html">MORE ABOUT ME <span aria-hidden="true">↗</span></a>
           </div>
           <div class="about-card">
             <div class="about-photo-wrap">
@@ -373,7 +361,7 @@
       <section class="picks-section section-wrap" id="picks" aria-labelledby="picks-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-index">05</span> OFF THE CLOCK</p>
+            <p class="eyebrow"><span class="eyebrow-index">06</span> OFF THE CLOCK</p>
             <h2 id="picks-title">A few favorites<br>from my shelf<span class="hero-period">.</span></h2>
           </div>
           <p class="section-note">A detective, a mind reader,<br>and a very clever rival.</p>
@@ -422,6 +410,7 @@
             </div>
           </article>
         </div>
+        <a class="about-more-link" href="entertainment.html">OPEN THE ENTERTAINMENT PAGE <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="contact-section section-wrap" aria-labelledby="contact-title">
@@ -433,7 +422,7 @@
     </main>
 
     <footer class="site-footer section-wrap">
-      <a class="footer-brand" href="#home">CHARIS E SHINY <span>✳</span></a>
+      <a class="footer-brand" href="index.html">CHARIS E SHINY <span>✳</span></a>
       <span class="footer-note">MADE WITH INTENTION, IN BENGALURU</span>
       <a class="back-to-top" href="#home">BACK TO THE TOP ↑</a>
       <span class="footer-year">© <span id="year">2026</span></span>
